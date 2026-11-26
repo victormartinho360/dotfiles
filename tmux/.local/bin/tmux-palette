@@ -182,23 +182,25 @@ export FZF_DEFAULT_OPTS="
 "
 
 SELECTION=$(
-  cat <<'EOF' | sed $'s/^#\\[Ação\\]/\033[38;2;187;154;247m[Ação]\033[0m/' | fzf --delimiter=$'\t' --with-nth=1
-#[Ação]  󰯌 Painel: Dividir Vertical (Direita)          [Leader v]	split-window -h -c "#{pane_current_path}"
-#[Ação]  󰯌 Painel: Dividir Horizontal (Abaixo)         [Leader s]	split-window -v -c "#{pane_current_path}"
-#[Ação]  󰁌 Painel: Zoom / Maximizar Painel             [Leader z]	resize-pane -Z
-#[Ação]  󰓦 Painel: Sincronizar Digitação (Todos)       [Leader p =]	setw synchronize-panes \; display-message "Sync: #{?pane_synchronized,ON,OFF}"
-#[Ação]  󰯌 Painel: Transformar em Nova Janela          [Leader p !]	break-pane
-#[Ação]  󰯌 Painel: Equalizar Layout (Grade/Tiled)      [Leader r t]	select-layout tiled
-#[Ação]  󰯌 Painel: Fechar Painel Atual                 [Leader x]	confirm-before -p "Fechar painel? (y/n)" kill-pane
-#[Ação]  󰖯 Janela: Nova Janela (Tab)                   [Leader c]	new-window -c "#{pane_current_path}"
-#[Ação]  󰖯 Janela: Renomear Janela Atual               [Leader w r]	command-prompt -I "#W" "rename-window -- \"%%\""
-#[Ação]  󰖯 Janela: Fechar Janela Inteira               [Leader w x]	confirm-before -p "Fechar janela #W? (y/n)" kill-window
-#[Ação]  󰆍 Sessão: Nova Sessão com Nome                [Leader S n]	command-prompt -p "Nome da nova sessão:" "new-session -d -s \"%%\" \; switch-client -t \"%%\""
-#[Ação]  󰆍 Sessão: Renomear Sessão Atual               [Leader S r]	command-prompt -I "#S" "rename-session -- \"%%\""
-#[Ação]  󰆍 Sessão: Desconectar (Detach)                [Leader S d]	detach-client
-#[Ação]  󰆓 Persistência: Salvar Sessão (Resurrect)     [Leader S S]	run-shell ~/.tmux/plugins/tmux-resurrect/scripts/save.sh
-#[Ação]  󰑓 Persistência: Restaurar Sessão (Resurrect)  [Leader S R]	run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh
-#[Ação]  󰑓 Config: Recarregar ~/.tmux.conf             [Leader P R]	source-file ~/.tmux.conf \; display-message " 󰑓 ~/.tmux.conf recarregado!"
+  cat <<'EOF' | sed $'s/^\\(\\[[^]]*\\]\\)/\033[38;2;187;154;247m\\1\033[0m/' | fzf --delimiter=$'\t' --with-nth=1
+[Leader v]    󰯌 Painel: Dividir Vertical (Direita)	split-window -h -c "#{pane_current_path}"
+[Leader s]    󰯌 Painel: Dividir Horizontal (Abaixo)	split-window -v -c "#{pane_current_path}"
+[Leader z]    󰁌 Painel: Zoom / Maximizar Painel	resize-pane -Z
+[Leader p =]  󰓦 Painel: Sincronizar Digitação (Todos)	setw synchronize-panes \; display-message "Sync: #{?pane_synchronized,ON,OFF}"
+[Leader p !]  󰯌 Painel: Transformar em Nova Janela	break-pane
+[Leader r t]  󰯌 Painel: Equalizar Layout (Grade/Tiled)	select-layout tiled
+[Leader x]    󰯌 Painel: Fechar Painel Atual	confirm-before -p "Fechar painel? (y/n)" kill-pane
+[Leader c]    󰖯 Janela: Nova Janela (Tab)	new-window -c "#{pane_current_path}"
+[Alt+h / p]   󰖯 Janela: Janela Anterior (Tab)	previous-window
+[Alt+l / n]   󰖯 Janela: Próxima Janela (Tab)	next-window
+[Leader w r]  󰖯 Janela: Renomear Janela Atual	command-prompt -I "#W" "rename-window -- \"%%\""
+[Leader w x]  󰖯 Janela: Fechar Janela Inteira	confirm-before -p "Fechar janela #W? (y/n)" kill-window
+[Leader S n]  󰆍 Sessão: Nova Sessão com Nome	command-prompt -p "Nome da nova sessão:" "new-session -d -s \"%%\" \; switch-client -t \"%%\""
+[Leader S r]  󰆍 Sessão: Renomear Sessão Atual	command-prompt -I "#S" "rename-session -- \"%%\""
+[Leader S d]  󰆍 Sessão: Desconectar (Detach)	detach-client
+[Leader S S]  󰆓 Persistência: Salvar Sessão (Resurrect)	run-shell ~/.tmux/plugins/tmux-resurrect/scripts/save.sh
+[Leader S R]  󰑓 Persistência: Restaurar Sessão (Resurrect)	run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh
+[Leader P R]  󰑓 Config: Recarregar ~/.tmux.conf	source-file ~/.tmux.conf \; display-message " 󰑓 ~/.tmux.conf recarregado!"
 EOF
 )
 
